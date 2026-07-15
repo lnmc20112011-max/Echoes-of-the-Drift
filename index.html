@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vọng Âm Hoang Vu — Echoes of the Drift</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="quest-box" class="panel hidden">
+        <div class="panel-title">Nhiệm vụ</div>
+        <div id="quest-text"></div>
+      </div>
+
+      <div id="inventory-bar" class="panel">
+        <span class="inv-item">🌸 <b id="inv-flower">0</b></span>
+        <span class="inv-item">🪵 <b id="inv-wood">0</b></span>
+        <span class="inv-item">💎 <b id="inv-crystal">0</b></span>
+        <span class="inv-item">🍄 <b id="inv-mushroom">0</b></span>
+        <span class="inv-item">📜 <b id="inv-lore">0</b></span>
+      </div>
+
+      <div id="clock" class="panel">☀️ <span id="clock-text">Ngày 1</span></div>
+
+      <button id="journal-btn" class="panel btn">📖 Nhật ký (J)</button>
+    </div>
+
+    <!-- Dialogue / popup -->
+    <div id="dialogue-box" class="panel hidden">
+      <div id="dialogue-name"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-hint">Nhấn E hoặc Space để tiếp tục</div>
+    </div>
+
+    <!-- Journal overlay -->
+    <div id="journal-overlay" class="hidden">
+      <div id="journal-panel" class="panel">
+        <div class="panel-title">📖 Nhật ký hành trình <button id="journal-close" class="btn small">✕</button></div>
+        <div id="journal-entries"></div>
+      </div>
+    </div>
+
+    <!-- Intro / start screen -->
+    <div id="start-overlay">
+      <div class="panel" id="start-panel">
+        <h1>Vọng Âm Hoang Vu</h1>
+        <p class="subtitle">Echoes of the Drift</p>
+        <p class="lore-intro">
+          Ngày xưa, một nền văn minh cổ đã tan biến trong im lặng, để lại vô số mảnh ký ức
+          rải rác khắp vùng đất. Bạn là một lữ khách lang thang, không mục đích, không vội vàng —
+          chỉ đi, khám phá, và lắng nghe những gì còn sót lại.
+        </p>
+        <label class="seed-label">
+          Mã hạt giống thế giới (để trống = ngẫu nhiên):
+          <input id="seed-input" type="text" placeholder="vd: 12345 hoặc để trống">
+        </label>
+        <button id="start-btn" class="btn big">Bắt đầu hành trình</button>
+        <button id="continue-btn" class="btn big hidden">Tiếp tục hành trình cũ</button>
+        <p class="controls-hint">
+          Di chuyển: WASD / phím mũi tên &nbsp;|&nbsp; Tương tác: E &nbsp;|&nbsp; Nhật ký: J
+        </p>
+      </div>
+    </div>
+  </div>
+
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  background: #1a1a2e;
+  image-rendering: pixelated;
+}
+
+#game-wrap {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  background: #6ec6ff;
+}
+
+.panel {
+  background: rgba(30, 24, 40, 0.88);
+  border: 3px solid #f4d58d;
+  border-radius: 6px;
+  color: #f4e9d8;
+  padding: 10px 14px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.35);
+}
+
+.panel-title {
+  font-weight: bold;
+  color: #f4d58d;
+  margin-bottom: 6px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hidden { display: none !important; }
+
+/* HUD layout */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 14px;
+}
+
+#hud .panel, #hud .btn { pointer-events: auto; }
+
+#quest-box {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: 280px;
+  font-size: 13px;
+}
+
+#inventory-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+}
+
+#clock {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 14px;
+}
+
+#journal-btn {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+}
+
+.btn {
+  cursor: pointer;
+  background: #4a3f6b;
+  color: #f4e9d8;
+  border: 3px solid #f4d58d;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  transition: transform 0.05s ease;
+}
+.btn:hover { background: #5b4d82; }
+.btn:active { transform: translateY(2px); }
+.btn.small { padding: 2px 8px; font-size: 12px; float: right; }
+.btn.big { font-size: 16px; padding: 12px 24px; display: block; margin: 10px auto; }
+
+/* Dialogue box */
+#dialogue-box {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 90vw);
+  font-size: 14px;
+}
+#dialogue-name { font-weight: bold; color: #f4d58d; margin-bottom: 4px; }
+#dialogue-hint { margin-top: 8px; font-size: 11px; opacity: 0.6; text-align: right; }
+
+/* Journal overlay */
+#journal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#journal-panel {
+  width: min(560px, 90vw);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.journal-entry {
+  border-bottom: 1px solid rgba(244,213,141,0.3);
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.journal-entry:last-child { border-bottom: none; }
+.journal-entry .entry-title { color: #f4d58d; font-weight: bold; display: block; margin-bottom: 3px; }
+.journal-empty { opacity: 0.6; font-size: 13px; padding: 10px 0; }
+
+/* Start overlay */
+#start-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #2e2650 0%, #14101f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+#start-panel {
+  width: min(480px, 92vw);
+  text-align: center;
+}
+#start-panel h1 { color: #f4d58d; margin: 0 0 2px; font-size: 26px; }
+.subtitle { margin: 0 0 14px; opacity: 0.6; font-style: italic; font-size: 13px; }
+.lore-intro { font-size: 13px; line-height: 1.6; text-align: left; margin-bottom: 16px; }
+.seed-label { display: block; font-size: 12px; text-align: left; margin-bottom: 14px; }
+.seed-label input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px;
+  background: #1a1a2e;
+  border: 2px solid #f4d58d;
+  color: #f4e9d8;
+  border-radius: 4px;
+  font-family: inherit;
+}
+.controls-hint { font-size: 11px; opacity: 0.55; margin-top: 12px; }
